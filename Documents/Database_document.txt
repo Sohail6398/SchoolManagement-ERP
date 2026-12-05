@@ -1,0 +1,257 @@
+@startuml
+!theme plain
+
+' =================== Identity Framework ===================
+class IdentityUser {
+  + Id: string
+  + UserName: string
+  + NormalizedUserName: string
+  + Email: string
+  + NormalizedEmail: string
+  + EmailConfirmed: bool
+  + PasswordHash: string
+  + SecurityStamp: string
+  + ConcurrencyStamp: string
+  + PhoneNumber: string
+  + PhoneNumberConfirmed: bool
+  + TwoFactorEnabled: bool
+  + LockoutEnd: DateTime?
+  + LockoutEnabled: bool
+  + AccessFailedCount: int
+}
+
+class IdentityRole {
+  + Id: string
+  + Name: string
+  + NormalizedName: string
+  + ConcurrencyStamp: string
+}
+
+class IdentityUserRole {
+  + UserId: string
+  + RoleId: string
+}
+
+class IdentityUserClaim {
+  + Id: int
+  + UserId: string
+  + ClaimType: string
+  + ClaimValue: string
+}
+
+class IdentityUserLogin {
+  + LoginProvider: string
+  + ProviderKey: string
+  + ProviderDisplayName: string
+  + UserId: string
+}
+
+class IdentityUserToken {
+  + UserId: string
+  + LoginProvider: string
+  + Name: string
+  + Value: string
+}
+
+' =================== Custom Identity ===================
+class ApplicationUser {
+  + FirstName: string
+  + LastName: string
+  + DateOfBirth: DateTime
+  + LastLoginDate: DateTime?
+  + IsActive: bool
+}
+
+class ApplicationRole {
+  + Description: string
+}
+
+' =================== Core Entities ===================
+class Student {
+  + StudentId: int
+  + EnrollmentDate: DateTime
+  + GradeLevel: string
+  + EmergencyContact: string
+}
+
+class Teacher {
+  + TeacherId: int
+  + HireDate: DateTime
+  + Specialization: string
+  + Qualification: string
+}
+
+class Parent {
+  + ParentId: int
+  + Occupation: string
+  + Relationship: string
+}
+
+class Admin {
+  + AdminId: int
+  + Department: string
+  + AccessLevel: string
+}
+
+' =================== School Entities ===================
+class Class {
+  + ClassId: int
+  + ClassName: string
+  + AcademicYear: string
+  + RoomNumber: string
+}
+
+class Subject {
+  + SubjectId: int
+  + SubjectName: string
+  + Code: string
+  + CreditHours: int
+}
+
+class Course {
+  + CourseId: int
+  + Schedule: string
+  + Syllabus: string
+  + MaxStudents: int
+}
+
+class Enrollment {
+  + EnrollmentId: int
+  + EnrollmentDate: DateTime
+  + Status: string
+}
+
+class Attendance {
+  + AttendanceId: int
+  + Date: DateTime
+  + Status: string
+  + Notes: string
+}
+
+class Grade {
+  + GradeId: int
+  + Score: decimal
+  + GradeLetter: string
+  + Comments: string
+}
+
+class Assignment {
+  + AssignmentId: int
+  + Title: string
+  + Description: string
+  + DueDate: DateTime
+  + TotalPoints: decimal
+}
+
+' =================== Relationships ===================
+' Identity Inheritance
+IdentityUser <|-- ApplicationUser
+IdentityRole <|-- ApplicationRole
+
+' User-Role Relationships
+IdentityUser "1" -- "0..*" IdentityUserRole
+IdentityRole "1" -- "0..*" IdentityUserRole
+IdentityUser "1" -- "0..*" IdentityUserClaim
+IdentityUser "1" -- "0..*" IdentityUserLogin
+IdentityUser "1" -- "0..*" IdentityUserToken
+
+' User-Type Relationships
+ApplicationUser "1" -- "1" Student
+ApplicationUser "1" -- "1" Teacher
+ApplicationUser "1" -- "1" Parent
+ApplicationUser "1" -- "1" Admin
+
+' School Management Relationships
+Class "1" -- "0..*" Student
+Class "1" -- "0..*" Course
+Teacher "1" -- "0..*" Course
+Subject "1" -- "0..*" Course
+Student "1" -- "0..*" Enrollment
+Course "1" -- "0..*" Enrollment
+Student "1" -- "0..*" Attendance
+Course "1" -- "0..*" Attendance
+Student "1" -- "0..*" Grade
+Assignment "1" -- "0..*" Grade
+Course "1" -- "0..*" Assignment
+
+' Parent-Student Relationship
+Parent "1" -- "1..*" Student
+
+@enduml
+=====================================================================================================================================================================================
+Description Details
+------------------------------------
+Key Components Explained:
+----------------------------------
+	1. Identity Framework Integration
+	-------------------------------------------
+		IdentityUser: Base user class with authentication properties
+		IdentityRole: Role management
+		IdentityUserRole: Many-to-many relationship between users and roles
+		IdentityUserClaim: Stores user claims
+		IdentityUserLogin: External authentication logins
+		IdentityUserToken: User tokens for authentication
+
+	2. Custom Identity Classes
+	-------------------------------------
+		ApplicationUser: Extends IdentityUser with school-specific properties
+		ApplicationRole: Extends IdentityRole with role descriptions
+
+	3. User Types (1:1 with ApplicationUser)
+	-----------------------------------------
+		Student: Student-specific information
+		Teacher: Teacher qualifications and details
+		Parent: Parent/guardian information
+		Admin: Administrative staff details
+
+	4. Core School Entities
+	-----------------------------
+		Class: Physical/virtual classroom groups
+		Subject: Academic subjects (Math, Science, etc.)
+		Course: Specific instances of subjects taught by teachers
+		Enrollment: Student-course registrations
+		Attendance: Student attendance records
+		Grade: Student grades for assignments/courses
+		Assignment: Coursework and evaluations
+
+	5. Key Relationships
+	------------------------------
+		=> User Management: Each user type (Student/Teacher/Parent/Admin) has a 1:1 relationship with ApplicationUser
+		=> Role Assignment: Users can have multiple roles via IdentityUserRole
+		
+		=>Academic Structure:
+			->Classes contain multiple students
+			->Courses belong to classes and subjects
+			->Teachers teach multiple courses
+			->Students enroll in multiple courses
+		=> Performance Tracking:
+			->Attendance linked to students and courses
+			->Grades linked to students and assignments
+			->Assignments belong to courses
+		=> Parent-Student: Parents can have multiple students
+		==>Database Design Notes:
+		-----------------------
+		->Primary Keys:
+			->Identity uses string keys by default
+			->School entities use auto-increment integers
+			
+		->Foreign Keys:
+			-- ApplicationUser.Id → Student/Teacher/Parent/Admin.UserId
+			-- Class.ClassId → Student.ClassId, Course.ClassId
+			-- Subject.SubjectId → Course.SubjectId
+			-- Teacher.TeacherId → Course.TeacherId
+			
+		->Many-to-Many:
+			-- Student ↔ Course (via Enrollment)
+			-- ApplicationUser ↔ ApplicationRole (via IdentityUserRole)
+		->Indexing:
+			->Unique indexes on emails/usernames
+			->Composite indexes on enrollment/attendance relationships
+		->Security:
+			->Sensitive data (passwords) handled by Identity
+			->Row-level security via user roles
+			
+			
+---------------------------
+username - sq551130
+password = Sohail@123

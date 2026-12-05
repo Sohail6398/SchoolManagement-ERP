@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>School Administrator Invitation</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #eef2f7;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .wrapper {
+            width: 100%;
+            padding: 30px 0;
+        }
+
+        .email-box {
+            max-width: 680px;
+            background-color: #ffffff;
+            margin: auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .header {
+            background: linear-gradient(90deg, #2563eb, #1d4ed8);
+            color: white;
+            padding: 30px 25px;
+            text-align: center;
+        }
+
+            .header h1 {
+                margin: 0;
+                font-size: 22px;
+                font-weight: 600;
+            }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 12px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .section {
+            padding: 25px 35px;
+            color: #333333;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .highlight {
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .action-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .btn-action {
+            display: inline-block;
+            background-color: #2563eb;
+            color: #ffffff !important;
+            text-decoration: none;
+            padding: 14px 35px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            transition: background-color 0.2s ease;
+        }
+
+        .info-box {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .notice-text {
+            font-size: 12px;
+            color: #6b7280;
+            background-color: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+
+        .divider {
+            height: 1px;
+            background: #e5e7eb;
+            margin: 25px 0;
+        }
+
+        .footer {
+            background: #f9fafb;
+            padding: 20px;
+            font-size: 12px;
+            color: #6b7280;
+            text-align: center;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        @media(max-width:600px) {
+            .section {
+                padding: 20px;
+            }
+
+            .btn-action {
+                display: block;
+                padding: 14px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <div class="email-box">
+
+            <!-- HEADER -->
+            <div class="header">
+                <h1>🔑 School Administration Invitation</h1>
+                <div class="badge">Action Required</div>
+            </div>
+
+            <!-- BODY -->
+            <div class="section">
+                <p>Hello,</p>
+
+                <p>
+                    You have been invited to set up the administrative profile for
+                    <span class="highlight">{{SchoolName}}</span> on the
+                    <strong>School Management System</strong> platform.
+                </p>
+
+                <p>
+                    As the primary School Administrator or Principal, completing this registration will grant you access to configure your school dashboard, manage teacher profiles, track student records, and organize classes.
+                </p>
+
+                <!-- CALL TO ACTION BUTTON -->
+                <div class="action-container">
+                    <a href="{{InvitationLink}}" target="_blank" class="btn-action">
+                        Set Up Your Admin Account
+                    </a>
+                </div>
+
+                <!-- EXPIRATION & SECURITY NOTICE -->
+                <div class="notice-text">
+                    <strong>⚠️ Security Notice:</strong> This secure invitation link is uniquely generated for your school and will remain active for <b>48 hours</b>. Please complete your registration before it expires.
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- NEXT STEPS HINTS -->
+                <h3 style="margin-top: 0; color: #1e3a8a;">📋 What you will need to complete registration:</h3>
+                <ul style="padding-left: 20px; margin-bottom: 10px;">
+                    <li>Your administrative contact details (First Name, Last Name, Phone Number).</li>
+                    <li>A secure, strong password to protect your institutional dashboard.</li>
+                </ul>
+
+                <p style="margin-top: 20px;">
+                    If you did not expect this invitation or believe this message was sent to you in error, please disregard this email or reach out to our team at <strong>support@schoolms.com</strong>.
+                </p>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="footer">
+                <p>
+                    Regards,<br />
+                    <strong>School Management System Team</strong>
+                </p>
+                <p>
+                    This is an automated invitation message — please do not reply directly to this email.
+                </p>
+                <p>
+                    © {{Year}} School Management System. All rights reserved.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

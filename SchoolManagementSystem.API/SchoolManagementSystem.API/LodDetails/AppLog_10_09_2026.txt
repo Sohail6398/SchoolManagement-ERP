@@ -1,0 +1,52 @@
+09-10-2026 12:43:45
+Error ===> System.Net.Mail.SmtpException: Failure sending mail.
+ ---> System.InvalidOperationException: The SMTP host was not specified.
+   at System.Net.Mail.SmtpClient.CheckHostAndPort()
+   at System.Net.Mail.SmtpClient.SendAsync(MailMessage message, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Mail.SmtpClient.SendAsync(MailMessage message, Object userToken)
+   at System.Net.Mail.SmtpClient.SendMailAsync(MailMessage message, CancellationToken cancellationToken)
+   at System.Net.Mail.SmtpClient.SendMailAsync(MailMessage message)
+   at SchoolManagementSystem.Application.Services.EmailService.SendAsync(String toEmail, String subject, String body, Boolean isHtml) in D:\Sohail_Projects\SchoolManagementSystem\SchoolManagementSystem.API\SchoolManagementSystem.Application\Services\EmailService.cs:line 40
+   at SchoolManagementSystem.API.Controllers.SchoolController.SendOTPEmail(SendOTPRequestVM request) in D:\Sohail_Projects\SchoolManagementSystem\SchoolManagementSystem.API\SchoolManagementSystem.API\Controllers\SchoolController.cs:line 72
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at SchoolManagementSystem.Infrastructure.Middlewares.GlobalExceptionHandleMiddleware.InvokeAsync(HttpContext context) in D:\Sohail_Projects\SchoolManagementSystem\SchoolManagementSystem.API\SchoolManagementSystem.Infrastructure\Middlewares\GlobalExceptionHandleMiddleware.cs:line 25
+------------------------------------------------------------------------------------------------------------------------------------------------------
+09-10-2026 12:46:15
+Error ===> System.Net.Mail.SmtpException: Failure sending mail.
+ ---> System.InvalidOperationException: The SMTP host was not specified.
+   at System.Net.Mail.SmtpClient.CheckHostAndPort()
+   at System.Net.Mail.SmtpClient.SendAsync(MailMessage message, Object userToken)
+   --- End of inner exception stack trace ---
+   at System.Net.Mail.SmtpClient.SendAsync(MailMessage message, Object userToken)
+   at System.Net.Mail.SmtpClient.SendMailAsync(MailMessage message, CancellationToken cancellationToken)
+   at System.Net.Mail.SmtpClient.SendMailAsync(MailMessage message)
+   at SchoolManagementSystem.Application.Services.EmailService.SendAsync(String toEmail, String subject, String body, Boolean isHtml) in D:\Sohail_Projects\SchoolManagementSystem\SchoolManagementSystem.API\SchoolManagementSystem.Application\Services\EmailService.cs:line 40
+   at SchoolManagementSystem.API.Controllers.SchoolController.SendOTPEmail(SendOTPRequestVM request) in D:\Sohail_Projects\SchoolManagementSystem\SchoolManagementSystem.API\SchoolManagementSystem.API\Controllers\SchoolController.cs:line 72
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Session.SessionMiddleware.Invoke(HttpContext context)
+   at SchoolManagementSystem.Infrastructure.Middlewares.GlobalExceptionHandleMiddleware.InvokeAsync(HttpContext context) in D:\Sohail_Projects\SchoolManagementSystem\SchoolManagementSystem.API\SchoolManagementSystem.Infrastructure\Middlewares\GlobalExceptionHandleMiddleware.cs:line 25
+------------------------------------------------------------------------------------------------------------------------------------------------------
