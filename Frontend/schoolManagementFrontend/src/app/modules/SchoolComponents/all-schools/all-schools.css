@@ -1,0 +1,140 @@
+/* Clean Fluid Component Page Layout */
+.school-dashboard-wrapper {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.text-dark-custom { color: #0f172a; }
+.bg-indigo-subtle { background-color: #e0e7ff; }
+.text-indigo-custom { color: #4f46e5; }
+
+/* Filter Configuration Panel Card */
+.filter-card {
+  background: #ffffff;
+  border-radius: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.custom-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.custom-input {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #334155;
+  background-color: #ffffff;
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 0.2s ease-in-out;
+
+  &:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    outline: 0;
+  }
+}
+
+/* Action Control Buttons Framework */
+.btn-primary-custom {
+  background-color: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  &:hover { background-color: #4338ca; border-color: #4338ca; }
+}
+
+.btn-outline-danger-custom {
+  background-color: transparent;
+  border: 1px solid #f87171;
+  color: #ef4444;
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  &:hover { background-color: #fee2e2; color: #991b1b; }
+}
+
+/* Table Area Layout Edge Protection */
+.table-card {
+  border-radius: 12px;
+  background: #ffffff;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.table-responsive {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto !important; /* Forces the horizontal scrollbar strictly INSIDE the card table frame */
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.custom-dashboard-table {
+  width: 100%;
+  min-width: 1300px; /* Guarantees your columns have space without breaking layout edges */
+
+  thead {
+    tr { background-color: #f1f5f9; border-bottom: 2px solid #e2e8f0; }
+    th { color: #475569; font-weight: 600; font-size: 13px; padding: 16px 20px; vertical-align: middle; }
+  }
+
+  tbody {
+    tr { border-bottom: 1px solid #f1f5f9; &:last-child { border-bottom: none; } }
+    td { padding: 16px 20px; font-size: 14px; color: #334155; }
+  }
+}
+
+/* Actions Column Alignment Settings */
+.pinned-actions-header {
+  width: 110px;
+  min-width: 110px;
+}
+
+.btn-table-action {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background-color: transparent;
+  transition: all 0.15s ease-in-out;
+
+  &.btn-view {
+    color: #4f46e5; background-color: rgba(79, 70, 229, 0.06);
+    &:hover { background-color: #4f46e5; color: #ffffff; }
+  }
+  &.btn-edit {
+    color: #0ea5e9; background-color: rgba(14, 165, 233, 0.06);
+    &:hover { background-color: #0ea5e9; color: #ffffff; }
+  }
+}
+
+/* Base Tags & Text Styles */
+.text-primary-link { color: #4f46e5; }
+.text-secondary-custom { color: #64748b; }
+.text-success-custom { color: #16a34a; }
+.text-danger-custom { color: #dc2626; }
+
+.badge-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  &.type-neutral { background-color: #f1f5f9; color: #475569; }
+  &.badge-success-custom { background-color: #dcfce7; color: #15803d; }
+  &.badge-danger-custom { background-color: #fee2e2; color: #b91c1c; }
+}

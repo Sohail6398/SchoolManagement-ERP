@@ -1,0 +1,186 @@
+<div class="registration-container">
+  <div class="form-card">
+    <div class="form-header">
+      <h2><i class="bi bi-bank2 header-icon"></i> School Registration Portal</h2>
+      <p>Fill out the data categories below to establish your institutional workspace profile.</p>
+    </div>
+
+    <form [formGroup]="registrationForm" class="modern-form">
+
+
+      <div class="form-section">
+        <h3 class="section-title"><i class="bi bi-bookmark-star section-icon"></i> Institutional Identity</h3>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>School Name *</label>
+            <input type="text" formControlName="SchoolName" placeholder="Enter Full School Name">
+            <small class="error-msg"
+              *ngIf="registrationForm.get('SchoolName')?.touched && registrationForm.get('SchoolName')?.invalid">School
+              Name is required</small>
+          </div>
+
+          <div class="form-group">
+            <label>School Type *</label>
+            <select formControlName="SchoolType">
+              <option value="">Select Type</option>
+              <option value="Primary">Primary</option>
+              <option value="Secondary">Secondary</option>
+              <option value="Higher Secondary">Higher Secondary</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>School Category *</label>
+            <select formControlName="SchoolCategory">
+              <option value="">Select Category</option>
+              <option value="Public">Public / Government</option>
+              <option value="Private">Private / International</option>
+              <option value="Semi-Government">Semi-Government</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>School Number *</label>
+            <input type="text" formControlName="SchoolNumber" placeholder="Code / ID Number">
+          </div>
+
+          <div class="form-group">
+            <label>Registration Number *</label>
+            <input type="text" formControlName="RegistrationNumber" placeholder="Govt Reg No.">
+          </div>
+
+          <div class="form-group">
+            <label>Education Board *</label>
+            <input type="text" formControlName="EducationBoard" placeholder="e.g. CBSE, ICSE, IB">
+          </div>
+
+          <div class="form-group">
+            <label>Established Date *</label>
+            <input type="date" formControlName="EstablishedDate">
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Address Information -->
+      <div class="form-section">
+        <h3 class="section-title"><i class="bi bi-geo-alt section-icon"></i> Address & Location Details</h3>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label>Address Line 1 *</label>
+            <input type="text" formControlName="AddressLine1" placeholder="Street name, P.O. Box">
+          </div>
+
+          <div class="form-group full-width">
+            <label>Address Line 2 *</label>
+            <input type="text" formControlName="AddressLine2" placeholder="Suite, unit, building floor">
+          </div>
+
+          <div class="form-group">
+            <label>City *</label>
+            <input type="text" formControlName="City" placeholder="City">
+          </div>
+
+          <div class="form-group">
+            <label>State *</label>
+            <input type="text" formControlName="State" placeholder="State/Province">
+          </div>
+
+          <div class="form-group">
+            <label>Postal Code *</label>
+            <input type="text" formControlName="PostalCode" placeholder="ZIP / PIN Code">
+          </div>
+
+          <div class="form-group">
+            <label>Country *</label>
+            <input type="text" formControlName="Country" placeholder="Country">
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Contact Channels -->
+      <div class="form-section">
+        <h3 class="section-title"><i class="bi bi-telephone-inbound section-icon"></i> Communications & Contact</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" formControlName="Email" placeholder="principal@school.com">
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" formControlName="PhoneNumber" placeholder="Primary Contact Phone">
+          </div>
+
+          <div class="form-group">
+            <label>Alternate Phone Number *</label>
+            <input type="tel" formControlName="AlternatePhoneNumber" placeholder="Backup Phone">
+          </div>
+
+          <div class="form-group">
+            <label>Fax Number *</label>
+            <input type="text" formControlName="FaxNumber" placeholder="Fax Number">
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Compliance & Media -->
+      <div class="form-section">
+        <h3 class="section-title"><i class="bi bi-shield-check section-icon"></i> Financial Compliance & Attachments
+        </h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>GST Number *</label>
+            <input type="text" formControlName="GSTNumber" placeholder="GSTIN ID">
+          </div>
+
+          <div class="form-group">
+            <label>PAN Number *</label>
+            <input type="text" formControlName="PANNumber" placeholder="Permanent Account Number">
+          </div>
+
+          <!-- Logo upload element -->
+          <div class="form-group">
+            <label class="file-label">School Logo (Required Body Binary File) *</label>
+            <div class="file-upload-box">
+              <input type="file" accept="image/*" (change)="onLogoSelected($event)" id="logoInput">
+              <label for="logoInput" class="upload-btn"><i class="bi bi-image"></i> Choose Logo</label>
+              <span class="file-name">{{ logoFile ? logoFile.name : 'No file selected' }}</span>
+            </div>
+          </div>
+
+          <!-- Documents Modal Trigger -->
+          <div class="form-group full-width">
+            <label class="file-label">Supporting Documents *</label>
+            <button type="button" class="btn-primary" (click)="openDocumentModal()">
+              <i class="bi bi-folder-plus"></i> Add Document
+            </button>
+
+            <!-- Show added documents -->
+            <ul class="doc-list" *ngIf="schoolDocuments.length">
+              <li *ngFor="let doc of schoolDocuments">
+                <i class="bi bi-file-earmark-text"></i> {{ doc.documentName }} ({{ doc.documentType }})
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Feedback Banner Display System -->
+      <div *ngIf="submitMessage" [ngClass]="{'alert-success': isSuccess, 'alert-danger': !isSuccess}" class="alert-box">
+        <i class="bi" [ngClass]="{'bi-check-circle-fill': isSuccess, 'bi-exclamation-triangle-fill': !isSuccess}"></i>
+        {{ submitMessage }}
+      </div>
+
+      <!-- Execution Form Footer Actions -->
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" [disabled]="isSubmitting">Cancel</button>
+        <button type="submit" class="btn-primary" [disabled]="isSubmitting" (click)="onSubmit()">
+          <span *ngIf="!isSubmitting"><i class="bi bi-cloud-arrow-up-fill"></i> Complete Registration</span>
+          <span *ngIf="isSubmitting"><i class="bi bi-arrow-clockwise spinning"></i> Registering Institution...</span>
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

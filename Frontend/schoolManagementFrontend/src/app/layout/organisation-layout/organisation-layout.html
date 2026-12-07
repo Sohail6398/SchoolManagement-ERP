@@ -1,0 +1,73 @@
+<div class="org-layout-container" [class.collapsed]="isSidebarCollapsed()">
+  
+  <!-- SIDEBAR CORE COMPONENT NAVIGATION CONTAINER -->
+  <aside class="org-sidebar">
+    <div class="sidebar-brand-area">
+      <div class="brand-icon-box">
+        <i class="bi bi-diagram-3-fill"></i>
+      </div>
+      <div class="brand-text-wrapper">
+        <h4>{{ orgName() }}</h4>
+        <p>Organisation Panel</p>
+      </div>
+    </div>
+
+    <nav class="sidebar-menu-grid">
+      <a routerLink="./dashboard" routerLinkActive="active" class="menu-nav-link">
+        <i class="bi bi-grid-1x2-fill"></i> <span>Dashboard Hub</span>
+      </a>
+      <a routerLink="./branches" routerLinkActive="active" class="menu-nav-link">
+        <i class="bi bi-building-fill-check"></i> <span>Manage Branches</span>
+      </a>
+      <a routerLink="./all-schools" routerLinkActive="active" class="menu-nav-link">
+        <i class="bi bi-building-fill"></i> <span>All Schools</span>
+      </a>
+      <a routerLink="./staff-directory" routerLinkActive="active" class="menu-nav-link">
+        <i class="bi bi-people-fill"></i> <span>Org Personnel</span>
+      </a>
+      <a routerLink="./billing-plans" routerLinkActive="active" class="menu-nav-link">
+        <i class="bi bi-credit-card-2-back-fill"></i> <span>Subscriptions</span>
+      </a>
+      <a routerLink="./audit-logs" routerLinkActive="active" class="menu-nav-link">
+        <i class="bi bi-file-earmark-medical-fill"></i> <span>Audit Streams</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer-profile">
+      <div class="profile-avatar"></div>
+      <div class="profile-meta">
+        <h5>{{ adminName() }}</h5>
+        <span class="role-badge">{{userRole()}}</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT WORKSPACE VIEW CONTAINER -->
+  <div class="org-workspace-wrapper">
+    
+    <!-- NAVBAR TOP HEADER CONTROLS BAR -->
+    <header class="org-navbar">
+      <button class="sidebar-toggle-btn" (click)="toggleSidebar()" aria-label="Toggle Navigation Menu">
+        <i class="bi" [ngClass]="isSidebarCollapsed() ? 'bi-text-indent-left' : 'bi-text-indent-right'"></i>
+      </button>
+
+      <div class="navbar-actions-group">
+        <button class="action-icon-bell-btn" aria-label="Notifications">
+          <i class="bi bi-bell-fill"></i>
+          <span class="notification-indicator-dot"></span>
+        </button>
+
+        <div class="vertical-divider"></div>
+
+        <button class="action-logout-btn" (click)="logout()">
+          <i class="bi bi-power"></i> <span>Sign Out</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 🎯 COMPONENT PAGES VIEWS LOADER SLOT -->
+    <main class="org-page-content-area">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,81 @@
+<div class="school-layout-container" [class.collapsed]="isSidebarCollapsed()">
+  
+  <!-- SIDEBAR CORE COMPONENT NAVIGATION CONTAINER -->
+  <aside class="school-sidebar">
+    <div class="sidebar-brand-area">
+      <div class="brand-icon-box shadow-sm">
+        <i class="bi bi-mortarboard-fill"></i>
+      </div>
+      <div class="brand-text-wrapper">
+        <h4 class="text-truncate">{{ schoolName() }}</h4>
+        <p class="mb-0">School Admin Panel</p>
+      </div>
+    </div>
+
+    <nav class="sidebar-menu-grid">
+      <a routerLink="./dashboard" routerLinkActive="active" class="menu-nav-link">
+        <i class="bi bi-grid-1x2-fill"></i> <span>School Overview</span>
+      </a>
+      <a routerLink="./students" routerLinkActive="active" class="menu-nav-link">
+        <i class="bi bi-person-badge-fill"></i> <span>Students</span>
+      </a>
+      <a routerLink="./teachers" routerLinkActive="active" class="menu-nav-link">
+        <i class="bi bi-person-workspace"></i> <span>Teachers & Staff</span>
+      </a>
+      <a routerLink="./classes" routerLinkActive="active" class="menu-nav-link">
+        <i class="bi bi-journal-bookmark-fill"></i> <span>Classes & Subjects</span>
+      </a>
+      <a routerLink="./attendance" routerLinkActive="active" class="menu-nav-link">
+        <i class="bi bi-calendar-check-fill"></i> <span>Attendance</span>
+      </a>
+      <a routerLink="./exams-results" routerLinkActive="active" class="menu-nav-link">
+        <i class="bi bi-award-fill"></i> <span>Exams & Grades</span>
+      </a>
+      <a routerLink="./fees" routerLinkActive="active" class="menu-nav-link">
+        <i class="bi bi-cash-coin"></i> <span>Fee Management</span>
+      </a>
+      <a routerLink="./notices" routerLinkActive="active" class="menu-nav-link">
+        <i class="bi bi-megaphone-fill"></i> <span>Notice Board</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer-profile">
+      <div class="profile-avatar">
+        <i class="bi bi-person-fill fs-5"></i>
+      </div>
+      <div class="profile-meta overflow-hidden">
+        <h5 class="text-truncate">{{ staffName() || 'Admin User' }}</h5>
+        <span class="role-badge">{{ userRole() }}</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT WORKSPACE VIEW CONTAINER -->
+  <div class="school-workspace-wrapper">
+    
+    <!-- NAVBAR TOP HEADER CONTROLS BAR -->
+    <header class="school-navbar shadow-sm">
+      <button class="sidebar-toggle-btn" (click)="toggleSidebar()" aria-label="Toggle Navigation Menu">
+        <i class="bi" [ngClass]="isSidebarCollapsed() ? 'bi-text-indent-left' : 'bi-text-indent-right'"></i>
+      </button>
+
+      <div class="navbar-actions-group">
+        <button class="action-icon-bell-btn" aria-label="Notifications">
+          <i class="bi bi-bell-fill"></i>
+          <span class="notification-indicator-dot"></span>
+        </button>
+
+        <div class="vertical-divider"></div>
+
+        <button class="action-logout-btn btn btn-sm" (click)="logout()">
+          <i class="bi bi-power"></i> <span>Sign Out</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- COMPONENT PAGES VIEWS LOADER SLOT -->
+    <main class="school-page-content-area container-fluid">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

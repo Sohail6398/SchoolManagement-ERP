@@ -1,0 +1,20 @@
+<header class="navbar">
+  <div class="container navbar-content">
+    <div class="logo-area">
+      <!-- Graduation cap icon placeholder -->
+      <span class="logo-icon">🎓</span>
+      <span class="logo-text"><strong>SCHOOL</strong> MANAGEMENT SYSTEM</span>
+    </div>
+    
+<nav class="nav-menu">
+  <a *ngFor="let link of navLinks" 
+     [routerLink]="link.path" 
+     [fragment]="link.fragment ?? undefined" 
+     class="nav-item">
+    {{ link.label }}
+  </a>
+  
+  <a routerLink="/login" class="cta-mini-btn">Sign In</a>
+</nav>
+  </div>
+</header>

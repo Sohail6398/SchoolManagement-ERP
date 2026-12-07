@@ -1,0 +1,189 @@
+@import url('https://googleapis.com');
+
+.org-layout-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f8fafc;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ================= 🗂️ SIDEBAR WORKSPACE ARCHITECTURE ================= */
+.org-sidebar {
+  width: 280px;
+  background-color: #0f172a;
+  color: #94a3b8;
+  position: fixed;
+  top: 0; bottom: 0; left: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.15);
+}
+
+.sidebar-brand-area {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0 1.5rem;
+  border-bottom: 1px solid #1e293b;
+}
+
+.brand-icon-box {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 1.25rem;
+}
+
+.brand-text-wrapper h4 { font-size: 1rem; font-weight: 700; color: #ffffff; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
+.brand-text-wrapper p { font-size: 0.75rem; color: #3b82f6; font-weight: 600; margin: 2px 0 0 0; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.sidebar-menu-grid { padding: 1.5rem 0.85rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+
+.menu-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.2rem;
+  color: #94a3b8;
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menu-nav-link i { font-size: 1.2rem; transition: transform 0.2s; }
+.menu-nav-link:hover { background-color: #1e293b; color: #3b82f6; }
+.menu-nav-link:hover i { transform: scale(1.05); }
+.menu-nav-link.active { background-color: #3b82f6; color: #ffffff; font-weight: 600; box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35); }
+.menu-nav-link.active i { color: #ffffff; }
+
+.sidebar-footer-profile {
+  padding: 1.25rem 1.5rem;
+  background-color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  border-top: 1px solid #334155;
+}
+
+.profile-avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background-color: #3b82f6;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.profile-meta h5 { font-size: 0.9rem; font-weight: 600; color: #ffffff; margin: 0; }
+.role-badge { display: inline-block; font-size: 0.72rem; background-color: rgba(59, 130, 246, 0.15); color: #3b82f6; padding: 1px 6px; border-radius: 4px; font-weight: 600; margin-top: 2px; }
+
+/* ================= 🪟 NAVBAR TOP ACTIONS BAR ================= */
+.org-workspace-wrapper {
+  flex: 1;
+  margin-left: 280px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* 🎯 CRUCIAL BULLETPROOF FIX: Forces the flex container to stay capped within screen size */
+  min-width: 0 !important; 
+  max-width: 100% !important;
+}
+
+.org-navbar {
+  height: 80px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  position: sticky;
+  top: 0; z-index: 900;
+  width: 100%;
+}
+
+.sidebar-toggle-btn { background: none; border: none; font-size: 1.6rem; color: #475569; cursor: pointer; display: flex; align-items: center; transition: color 0.2s; }
+.sidebar-toggle-btn:hover { color: #3b82f6; }
+
+.navbar-actions-group { display: flex; align-items: center; gap: 1.25rem; }
+
+.action-icon-bell-btn {
+  background: #f1f5f9; border: none;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #64748b; font-size: 1.15rem;
+  cursor: pointer; position: relative;
+  transition: all 0.2s;
+}
+.action-icon-bell-btn:hover { background-color: #e2e8f0; color: #0f172a; }
+
+.notification-indicator-dot {
+  position: absolute; top: 10px; right: 11px;
+  width: 8px; height: 8px;
+  background-color: #ef4444;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+}
+
+.vertical-divider { width: 1px; height: 24px; background-color: #cbd5e1; }
+
+.action-logout-btn {
+  background: none; border: none;
+  display: flex; align-items: center; gap: 0.5rem;
+  color: #ef4444; font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; padding: 0.5rem 0.85rem; border-radius: 8px;
+  transition: background 0.2s;
+}
+.action-logout-btn:hover { background-color: #fef2f2; }
+
+/* 🎯 AREA MAP ROUTING SLOTS */
+.org-page-content-area { 
+  padding: 2.25rem; 
+  flex: 1;
+  width: 100%;
+  
+  /* 🎯 CRUCIAL BULLETPROOF FIX: Blocks child component pages from forcing horizontal scroll out of bounds */
+  min-width: 0 !important; 
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+/* ================= 🎛️ SIDEBAR COLLAPSE CONFIGURATION RULES ================= */
+.collapsed .org-sidebar { width: 80px; }
+.collapsed .org-sidebar .sidebar-brand-area .brand-text-wrapper,
+.collapsed .org-sidebar .menu-nav-link span,
+.collapsed .org-sidebar .sidebar-footer-profile .profile-meta { display: none; }
+.collapsed .org-sidebar .sidebar-footer-profile { justify-content: center; padding: 1.25rem 0; }
+.collapsed .org-workspace-wrapper { margin-left: 80px; }
+
+/* ================= 📱 RESPONSIVE RESPONSIVENESS MEDIA BREAKS ================= */
+@media (max-width: 992px) {
+  .org-sidebar { left: -280px; }
+  .org-workspace-wrapper { margin-left: 0 !important; }
+  
+  .collapsed .org-sidebar { left: 0; width: 280px; }
+  .collapsed .org-sidebar .sidebar-brand-area .brand-text-wrapper,
+  .collapsed .org-sidebar .menu-nav-link span,
+  .collapsed .org-sidebar .sidebar-footer-profile .profile-meta { display: inline-block; }
+  
+  .org-page-content-area {
+    padding: 1.25rem;
+  }
+}

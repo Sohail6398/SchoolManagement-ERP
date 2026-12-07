@@ -1,0 +1,106 @@
+<div class="split-login-container">
+    <!-- LEFT SIDE: Interactive Input Workspace Validation Panel -->
+    <div class="auth-form-side">
+        <div class="form-wrapper">
+            <div class="brand-header">
+                <div class="logo-box">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+                <div>
+                    <h2>EduShield</h2>
+                    <p>Global School Management Network</p>
+                </div>
+            </div>
+
+            <div class="welcome-text">
+                <h3>Welcome Back Account</h3>
+                <p>Please enter your organizational credentials to access your administrative workspace panel.</p>
+            </div>
+
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-inputs-form">
+                <!-- Username/Email Field -->
+                <div class="input-container">
+                    <label><i class="bi bi-envelope-at me-1"></i> Username</label>
+                    <div class="interactive-input-box">
+                        <i class="bi bi-person input-leading-icon"></i>
+                        <input type="email" formControlName="email" placeholder="admin@organisation.com">
+                    </div>
+                    <small class="error-msg" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+                        Please enter a valid email address
+                    </small>
+                </div>
+
+                <!-- Password Field -->
+                <div class="input-container">
+                    <label><i class="bi bi-key me-1"></i>Password</label>
+                    <div class="interactive-input-box">
+                        <i class="bi bi-lock input-leading-icon"></i>
+                        <input type="password" formControlName="password" placeholder="••••••••">
+                    </div>
+                    <small class="error-msg"
+                        *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+                        Password parameters are required for authentication
+                    </small>
+                </div>
+
+                <!-- Utility Preferences Rows -->
+                <div class="utility-row">
+                    <label class="remember-me-checkbox">
+                        <input type="checkbox" formControlName="rememberMe">
+                        <span>Keep session active</span>
+                    </label>
+                    <a href="#forgot" class="forgot-password-link">Forgot Password?</a>
+                </div>
+
+                <!-- Server Feedback Banner Display System -->
+                <div *ngIf="errorMessage" class="error-feedback-banner">
+                    <i class="bi bi-exclamation-octagon-fill"></i>
+                    <span>{{ errorMessage }}</span>
+                </div>
+
+                <!-- Submission Controls Execution -->
+                <button type="submit" class="auth-submit-btn" [disabled]="isSubmitting">
+                    <span *ngIf="!isSubmitting">Authenticate Profile <i class="bi bi-arrow-right-short ms-1"></i></span>
+                    <span *ngIf="isSubmitting"><i class="bi bi-arrow-clockwise spinning-loader"></i> Validating
+                        Session...</span>
+                </button>
+            </form>
+
+            <footer class="form-footer-copyright">
+                &copy; EduShield Ecosystem. Secure Authorization Node.
+            </footer>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE: Attractive Presentation Workspace Media Banner Section -->
+    <div class="graphic-presentation-side">
+        <div class="overlay-gradient-mesh"></div>
+        <div class="presentation-inner-content">
+            <div class="feature-mockup-badge">
+                <i class="bi bi-cpu"></i> Automated School Logistics Integration
+            </div>
+            <h2>Empowering Educational Workspaces with Real-Time Core Cloud Analytics</h2>
+            <p>Manage multiple school locations, track registrations pipelines, deploy subscriptions plans, and
+                administer roles with end-to-end security compliance safeguards.</p>
+
+            <!-- Mini Mockup Representation Component Graphics Inside Banner -->
+            <div class="abstract-mockup-card">
+                <div class="mockup-header">
+                    <span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span>
+                    <span class="mockup-title"><i class="bi bi-shield-check"></i> Enterprise Security Status</span>
+                </div>
+                <div class="mockup-body">
+                    <div class="mock-data-row">
+                        <span>SSL End-to-End Encryption</span>
+                        <span class="mock-badge text-success"><i class="bi bi-check2-circle"></i> Secure</span>
+                    </div>
+                    <div class="mock-data-row">
+                        <span>Database Node Firewall</span>
+                        <span class="mock-badge text-success"><i class="bi bi-check2-circle"></i> Active</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

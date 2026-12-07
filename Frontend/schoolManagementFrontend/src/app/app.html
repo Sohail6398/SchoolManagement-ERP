@@ -1,0 +1,12 @@
+<!-- Display Header only for public website pages -->
+@if (isPublicPage()) {
+  <app-landing-header></app-landing-header>
+}
+
+<!-- Main viewport engine where Angular handles component rendering -->
+<router-outlet></router-outlet>
+
+<!-- Display Footer only for public website pages -->
+@if (isPublicPage()) {
+  <app-landing-footer></app-landing-footer>
+}

@@ -1,0 +1,66 @@
+<div class="org-dashboard-wrapper">
+  
+  <div class="dashboard-banner-heading">
+    <div>
+      <h2>Operational Analytics Overview</h2>
+      <p>Multi-branch optimization matrix data streams for institutional compliance monitors.</p>
+    </div>
+    <button class="action-sync-pipeline-btn">
+      <i class="bi bi-arrow-clockwise"></i> Sync Infrastructure
+    </button>
+  </div>
+
+  <!-- 📊 STATISTICAL METRIC GRID SCORECARDS -->
+  <div class="dashboard-metrics-grid">
+    <div class="org-metric-card" *ngFor="let item of metricsCards()">
+      <div class="org-metric-icon-box" [style.color]="item.color" [style.background]="item.bg">
+        <i [class]="item.icon"></i>
+      </div>
+      <div class="org-metric-details">
+        <h3>{{ item.count }}</h3>
+        <p>{{ item.label }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🏢 BRANCH GRID NETWORKS INFRASTRUCTURE TABLE CONTAINER -->
+  <div class="org-data-table-card">
+    <div class="table-card-header">
+      <div>
+        <h3>Affiliated Campus Workspace Nodes</h3>
+        <p>Operational health metrics map of active institutional branch locations.</p>
+      </div>
+    </div>
+
+    <div class="responsive-table-scroller">
+      <table class="org-custom-table">
+        <thead>
+          <tr>
+            <th>Branch Code</th>
+            <th>Institutional Facility Name</th>
+            <th>Location Sector</th>
+            <th>User Capacity Strength</th>
+            <th>Licensing Sub-Tier</th>
+            <th>Operational Health</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let branch of branchPipelines()">
+            <td class="code-column">{{ branch.code }}</td>
+            <td>{{ branch.name }}</td>
+            <td>{{ branch.location }}</td>
+            <td><i class="bi bi-people me-1 text-muted"></i> {{ branch.strength }}</td>
+            <td><span class="subscription-pill">{{ branch.tier }}</span></td>
+            <td>
+              <span class="health-indicator-badge" 
+                    [ngClass]="branch.health === 'Optimal' ? 'health-good' : 'health-warning'">
+                <i class="bi" [ngClass]="branch.health === 'Optimal' ? 'bi-circle-fill' : 'bi-exclamation-triangle-fill'"></i>
+                {{ branch.health }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+<div class="verify-container">
+  <mat-card class="verify-card">
+    <mat-card-header>
+      <mat-card-title>Email Verification</mat-card-title>
+      <mat-card-subtitle>
+        Please verify your school email to continue
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <!-- Hidden field to bind email -->
+      <input type="hidden" [value]="schoolEmail" />
+
+      <p class="info-text">
+        We’ve sent a verification code to 
+        <strong>{{ schoolEmail }}</strong>. 
+        Enter the OTP below to confirm your email.
+      </p>
+
+      <form [formGroup]="otpForm" (ngSubmit)="onVerify()" class="otp-form">
+        <mat-form-field appearance="outline" class="otp-field">
+          <mat-label>Enter OTP</mat-label>
+          <input matInput formControlName="otp" maxlength="6" placeholder="6-digit code" />
+          <mat-error *ngIf="otpForm.get('otp')?.invalid && otpForm.get('otp')?.touched">
+            OTP is required
+          </mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="isVerifying">
+          <mat-icon *ngIf="isVerifying" class="spinner">autorenew</mat-icon>
+          {{ isVerifying ? 'Verifying...' : 'Verify Email' }}
+        </button>
+      </form>
+
+      <div class="resend-section">
+        <span>Didn’t receive the code?</span>
+        <button mat-stroked-button color="accent" (click)="resendOtp()">
+          <mat-icon>refresh</mat-icon> Resend OTP
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
