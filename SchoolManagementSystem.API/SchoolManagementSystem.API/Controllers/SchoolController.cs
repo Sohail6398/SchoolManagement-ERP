@@ -234,5 +234,18 @@ namespace SchoolManagementSystem.API.Controllers
                 });
             }
         }
+
+        [HttpPost]
+        [Route("GetSchoolById")]
+        [Authorize(Roles = "SuperAdmin")]
+        public async Task<IActionResult> GetSchoolById(Guid schoolId)
+        {
+            var result = await _schoolService.GetSchoolByIdAsync(schoolId);
+            if (result.IsSuccess)
+            {
+                return Ok(result);
+            }
+            return StatusCode(result.StatusCode, result);
+        }
     }
 }
